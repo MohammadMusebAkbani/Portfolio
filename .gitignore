@@ -1,0 +1,25 @@
+# dependencies
+node_modules
+.pnp
+.pnp.*
+
+# next.js / build
+.next
+out
+build
+next-env.d.ts
+*.tsbuildinfo
+
+# env
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# logs & os
+*.log
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
