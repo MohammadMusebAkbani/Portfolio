@@ -6,7 +6,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { SocialIcon } from "@/components/ui/BrandIcons";
 import { StatusDot } from "@/components/ui/Badge";
-import { mailtoHref } from "@/lib/utils";
+import { gmailComposeHref, mailtoHref } from "@/lib/utils";
 import { getResumeUrl } from "@/lib/resume";
 
 interface ContactRow {
@@ -61,11 +61,21 @@ export function Contact() {
               </p>
             ) : null}
 
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <ButtonLink href={mailtoHref(email, "Project enquiry")}>
                 Email me
                 <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
               </ButtonLink>
+              <a
+                href={gmailComposeHref(email, "Project enquiry")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-5 text-sm font-medium text-fg transition-colors duration-300 hover:border-muted hover:bg-surface"
+              >
+                <Mail className="size-4" aria-hidden />
+                Open in Gmail
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
               {resumeUrl ? (
                 <a
                   href={resumeUrl}

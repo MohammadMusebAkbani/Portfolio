@@ -34,3 +34,14 @@ export function mailtoHref(email: string, subject?: string): string {
   const query = subject ? `?subject=${encodeURIComponent(subject)}` : "";
   return `mailto:${email}${query}`;
 }
+
+/**
+ * Opens a Gmail compose window in the browser. A fallback for desktop visitors
+ * whose computer has no default mail app (where mailto: links do nothing).
+ */
+export function gmailComposeHref(email: string, subject?: string): string {
+  const params = new URLSearchParams({ view: "cm", fs: "1", to: email });
+  if (subject) params.set("su", subject);
+  // Use %20 rather than "+" for spaces so the subject reads correctly in Gmail.
+  return `https://mail.google.com/mail/?${params.toString().replace(/\+/g, "%20")}`;
+}

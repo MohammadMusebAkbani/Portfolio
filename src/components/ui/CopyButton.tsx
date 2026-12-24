@@ -36,7 +36,7 @@ export function CopyButton({ value, label, className }: { value: string; label: 
       onClick={handleCopy}
       aria-label={status === "idle" ? label : text}
       className={cn(
-        "inline-flex h-11 items-center gap-2 rounded-full border border-line-strong px-4 text-sm text-muted transition-colors duration-300 hover:border-muted hover:text-fg",
+        "inline-flex h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-4 text-sm text-muted transition-colors duration-300 hover:border-muted hover:text-fg",
         status === "copied" && "border-success/50 text-success hover:text-success",
         className,
       )}

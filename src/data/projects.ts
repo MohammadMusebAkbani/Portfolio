@@ -13,6 +13,81 @@ import type { Project } from "@/types";
  */
 export const projects: Project[] = [
   {
+    slug: "timberbook",
+    name: "TimberBook – Timber Billing & GST",
+    shortName: "TimberBook",
+    category: "Business · Billing & GST",
+    platforms: ["Android"],
+    summary:
+      "A billing app for timber and wood shops: CFT, CBM, Sq.ft and RFT calculators, estimates and GST invoices as PDF with UPI QR, payments and daily Google Drive backup.",
+    overview:
+      "TimberBook turns a timber shop's measurement book into an app. Four calculators — Cut Size, Doors & Plywood, Frames & Pieces and Round Logs — work out CFT, CBM, Sq.ft, RFT and Hoppus CFT as the owner types, and every bill can be saved, shared as a PDF estimate or issued as a GST tax invoice.",
+    purpose:
+      "Timber shops still measure in notebooks and calculate by hand, which leads to mistakes in quantities, rates and GST. TimberBook keeps the calculations exact, numbers GST invoices in order, tracks what each customer still owes and backs everything up to the owner's own Google Drive — with all data staying on the phone.",
+    releaseStatus: "Closed testing on Google Play",
+    involvement: "Solo · Design to release",
+    role: "Sole developer — designed, built, tested and released the app on my own",
+    contributions: [
+      "Four measurement calculators (CFT, CBM, Sq.ft, RFT and Hoppus CFT) with exact rounding and live totals.",
+      "Offline-first storage in SQLite with versioned schema migrations and database triggers that lock issued GST invoices.",
+      "GST tax invoices with consecutive numbering per financial year, CGST/SGST or IGST by place of supply, edit history, and safe deletion of only the latest invoice.",
+      "PDF estimates and invoices with a UPI payment QR code, amount in words and business branding, shared from the phone.",
+      "Payments, money-to-collect tracking, customer statements and local payment reminder notifications.",
+      "Daily automatic backup and restore with the user's own Google Drive, using Google Sign-In and the limited drive.file permission.",
+      "Crash and usage monitoring with Firebase Crashlytics and Firebase Analytics, switched off in development builds.",
+      "Sales and GST reports, in-app updates, release signing and the Google Play release.",
+      "Automated tests with Jest — over 600 tests covering calculations, database rules and screens.",
+    ],
+    productFeatures: [
+      "Cut Size, Doors & Plywood, Frames & Pieces and Round Logs calculators",
+      "Total CFT shown in CBM too",
+      "Estimates and GST tax invoices as PDF",
+      "UPI QR code on bills for direct payment",
+      "Share bills on WhatsApp",
+      "Payments, part payments and money to collect",
+      "Payment reminders",
+      "Customers and customer statements",
+      "Monthly sales and GST reports",
+      "Daily backup to the user's own Google Drive",
+      "Works offline — data stays on the phone",
+    ],
+    stack: [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "React Navigation",
+      "Zustand",
+      "TanStack Query",
+      "SQLite (expo-sqlite)",
+      "NativeWind",
+      "Firebase Crashlytics",
+      "Firebase Analytics",
+      "Google Drive API",
+      "Google Sign-In",
+      "expo-print (PDF)",
+      "expo-notifications",
+      "Jest",
+    ],
+    links: [
+      {
+        label: "Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.timberbook.app",
+      },
+    ],
+    // Captured from the app with test data only (no real customers).
+    screenshots: [
+      { src: "/images/projects/timberbook/01.jpg", alt: "TimberBook dashboard with the Cut Size, Doors & Plywood, Frames & Pieces and Round Logs calculators", width: 720, height: 1600 },
+      { src: "/images/projects/timberbook/02.jpg", alt: "TimberBook Cut Size register with three rows and the total in CFT and CBM", width: 720, height: 1600 },
+      { src: "/images/projects/timberbook/03.jpg", alt: "TimberBook Round Logs register working out Hoppus CFT from girth and length", width: 720, height: 1600 },
+      { src: "/images/projects/timberbook/04.jpg", alt: "TimberBook PDF estimate preview with a UPI payment QR code", width: 720, height: 1600 },
+      { src: "/images/projects/timberbook/05.jpg", alt: "TimberBook dashboard with payments due, sales this month, money to collect and monthly GST", width: 720, height: 1600 },
+      { src: "/images/projects/timberbook/06.jpg", alt: "TimberBook saved bills list with payment status and a locked GST invoice", width: 720, height: 1600 },
+    ],
+    icon: "/images/projects/timberbook/icon.png",
+    cover: "academic",
+    published: true,
+  },
+  {
     slug: "mudu",
     name: "MUDU – My University Digital Universe",
     shortName: "MUDU",
@@ -24,7 +99,7 @@ export const projects: Project[] = [
       "MUDU brings everyday academic activity into one mobile platform, with separate portals for students, faculty and administrators.",
     purpose:
       "Academic information — attendance, assessments, course content, assignments and timetables — is often spread across disconnected systems. MUDU consolidates it so each role sees what they need in one place.",
-    organization: "Malla Reddy University",
+    organization: "Mpower AI",
     publisher: "Malla Reddy University",
     releaseStatus: "Live on Google Play",
     involvement: "Team · Frontend",
@@ -173,7 +248,7 @@ export const projects: Project[] = [
     purpose:
       "It gives hostels a secure, paperless platform for managing student requests, communication and daily activities — replacing paper registers and scattered messages.",
     releaseStatus: "Live on Google Play",
-    organization: "Triva Consultancy Pvt. Ltd.",
+    organization: "Mpower AI",
     publisher: "Malla Reddy University",
     involvement: "Frontend & backend",
     role: "Frontend and backend development",
@@ -195,7 +270,6 @@ export const projects: Project[] = [
     ],
     stack: ["React Native CLI", "TypeScript", "REST APIs", "Role-based access control", "Push notifications"],
     stats: [
-      { value: "5K+", label: "students using the platform" },
       { value: "1K+", label: "Google Play downloads" },
       { value: "500+", label: "iOS downloads" },
     ],
@@ -316,7 +390,8 @@ export const projects: Project[] = [
       "MRGI Admissions is a mobile admissions CRM for the admissions staff of Malla Reddy Group of Universities.",
     purpose:
       "Admissions teams track assigned leads, pending follow-ups, application payments and conversions in one place, helping them manage campus outreach and student relationships.",
-    organization: "Malla Reddy Group of Universities",
+    organization: "Mpower AI",
+    publisher: "Malla Reddy University",
     releaseStatus: "Closed testing · in development",
     involvement: "Team · Frontend & backend",
     role: "Frontend and backend development as part of the team — in active development",
@@ -329,9 +404,12 @@ export const projects: Project[] = [
       "Secure staff sign-in",
     ],
     stack: [],
-    // Listing is in closed testing, so the store link is not shown publicly.
-    // When it goes live, add: { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.mrgiadmissions" }
-    links: [],
+    links: [
+      {
+        label: "Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.mrgiadmissions",
+      },
+    ],
     // Source: Google Play listing (com.mrgiadmissions, closed testing).
     screenshots: [
       { src: "/images/projects/mrgi-admissions/05.jpg", alt: "MRGI Admissions onboarding screen: manage admissions and build stronger student relationships", width: 720, height: 1600 },
